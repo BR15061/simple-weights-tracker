@@ -20,22 +20,28 @@ struct ContentView: View {
             List {
                 ForEach(routines) { routine in
                     NavigationLink(value: routine) {
-                        Text(routine.name)
+                        RoutineRow(routine: routine)
                     }
                 }
                 .onDelete(perform: deleteRoutines)
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("Routines")
             .navigationDestination(for: Routine.self) { routine in
                 RoutineDetailView(routine: routine)
             }
             .overlay {
                 if routines.isEmpty {
-                    ContentUnavailableView(
-                        "No Routines",
-                        systemImage: "dumbbell",
-                        description: Text("Add a routine to get started.")
-                    )
+                    ContentUnavailableView {
+                        Label {
+                            Text("No Routines")
+                        } icon: {
+                            Image(systemName: "dumbbell.fill")
+                                .foregroundStyle(Theme.flameGradient)
+                        }
+                    } description: {
+                        Text("Add a routine like “Push Day” to get started.")
+                    }
                 }
             }
             .toolbar {
@@ -69,7 +75,33 @@ struct ContentView: View {
     }
 }
 
+/// A routine row with a gradient icon badge, name, and exercise count.
+private struct RoutineRow: View {
+    let routine: Routine
+
+    var body: some View {
+        HStack(spacing: 14) {
+            IconBadge(systemImage: "dumbbell.fill")
+            VStack(alignment: .leading, spacing: 2) {
+                Text(routine.name)
+                    .font(.headline)
+                Text("^[\(routine.exercises.count) exercise](inflect: true)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
 #Preview {
-    ContentView()
-        .modelContainer(for: Routine.self, inMemory: true)
+    let container = try! ModelContainer(
+        for: Routine.self,
+        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+    )
+    for name in ["Push Day", "Pull Day", "Legs"] {
+        container.mainContext.insert(Routine(name: name))
+    }
+    return ContentView()
+        .modelContainer(container)
 }
