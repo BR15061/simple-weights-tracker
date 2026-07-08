@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct simple_weights_trackerApp: App {
@@ -13,5 +14,6 @@ struct simple_weights_trackerApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Routine.self)
     }
 }
