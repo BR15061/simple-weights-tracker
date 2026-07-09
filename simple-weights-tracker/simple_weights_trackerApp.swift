@@ -10,9 +10,13 @@ import SwiftData
 
 @main
 struct simple_weights_trackerApp: App {
+    @AppStorage(SettingsKeys.themeColor) private var themeColor: ThemeColor = .flame
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(themeColor.color)
+                .appearanceOverride()
         }
         .modelContainer(for: Routine.self)
     }

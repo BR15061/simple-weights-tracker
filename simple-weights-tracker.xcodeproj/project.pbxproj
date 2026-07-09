@@ -10,6 +10,7 @@
 		3B5DFB012FFEE0F00090B9AE /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5DFB002FFEE0F00090B9AE /* Models.swift */; };
 		3B5DFB032FFEE10F0090B9AE /* RoutineDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5DFB022FFEE10F0090B9AE /* RoutineDetailView.swift */; };
 		3B5DFB0B2FFEE2BA0090B9AE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B5DFB0A2FFEE2BA0090B9AE /* Theme.swift */; };
+		3BA7B9C92FFEE6050057658E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA7B9C82FFEE6050057658E /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,6 +18,7 @@
 		3B5DFB002FFEE0F00090B9AE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		3B5DFB022FFEE10F0090B9AE /* RoutineDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineDetailView.swift; sourceTree = "<group>"; };
 		3B5DFB0A2FFEE2BA0090B9AE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		3BA7B9C82FFEE6050057658E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -46,6 +48,7 @@
 				3B5DFB002FFEE0F00090B9AE /* Models.swift */,
 				3B5DFB022FFEE10F0090B9AE /* RoutineDetailView.swift */,
 				3B5DFB0A2FFEE2BA0090B9AE /* Theme.swift */,
+				3BA7B9C82FFEE6050057658E /* SettingsView.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -132,6 +135,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3B5DFB0B2FFEE2BA0090B9AE /* Theme.swift in Sources */,
+				3BA7B9C92FFEE6050057658E /* SettingsView.swift in Sources */,
 				3B5DFB012FFEE0F00090B9AE /* Models.swift in Sources */,
 				3B5DFB032FFEE10F0090B9AE /* RoutineDetailView.swift in Sources */,
 			);

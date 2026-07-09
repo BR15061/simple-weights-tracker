@@ -14,6 +14,8 @@ struct ContentView: View {
 
     @State private var isAddingRoutine = false
     @State private var newRoutineName = ""
+    @State private var isShowingSettings = false
+    @AppStorage(SettingsKeys.themeColor) private var themeColor: ThemeColor = .flame
 
     var body: some View {
         NavigationStack {
@@ -37,7 +39,7 @@ struct ContentView: View {
                             Text("No Routines")
                         } icon: {
                             Image(systemName: "dumbbell.fill")
-                                .foregroundStyle(Theme.flameGradient)
+                                .foregroundStyle(themeColor.gradient)
                         }
                     } description: {
                         Text("Add a routine like “Push Day” to get started.")
@@ -45,12 +47,20 @@ struct ContentView: View {
                 }
             }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Settings", systemImage: "gearshape") {
+                        isShowingSettings = true
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Routine", systemImage: "plus") {
                         newRoutineName = ""
                         isAddingRoutine = true
                     }
                 }
+            }
+            .sheet(isPresented: $isShowingSettings) {
+                SettingsView()
             }
             .alert("New Routine", isPresented: $isAddingRoutine) {
                 TextField("Name", text: $newRoutineName)

@@ -13,6 +13,7 @@ struct RoutineDetailView: View {
     @Bindable var routine: Routine
 
     @State private var isAddingExercise = false
+    @AppStorage(SettingsKeys.themeColor) private var themeColor: ThemeColor = .flame
 
     /// Exercises sorted by name for a stable display order.
     private var sortedExercises: [Exercise] {
@@ -35,7 +36,7 @@ struct RoutineDetailView: View {
                         Text("No Exercises")
                     } icon: {
                         Image(systemName: "figure.strengthtraining.traditional")
-                            .foregroundStyle(Theme.flameGradient)
+                            .foregroundStyle(themeColor.gradient)
                     }
                 } description: {
                     Text("Add an exercise to track its weight.")
@@ -66,6 +67,7 @@ struct RoutineDetailView: View {
 private struct ExerciseRow: View {
     @Bindable var exercise: Exercise
     @FocusState private var isWeightFocused: Bool
+    @AppStorage(SettingsKeys.weightUnit) private var weightUnit: WeightUnit = .kilograms
 
     var body: some View {
         HStack(spacing: 14) {
@@ -81,7 +83,7 @@ private struct ExerciseRow: View {
                     .font(.system(.title3, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .fixedSize()
-                Text("kg")
+                Text(weightUnit.symbol)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
             }
@@ -102,6 +104,7 @@ private struct AddExerciseView: View {
 
     @State private var name = ""
     @State private var weight: Double?
+    @AppStorage(SettingsKeys.weightUnit) private var weightUnit: WeightUnit = .kilograms
 
     private var trimmedName: String {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -119,7 +122,7 @@ private struct AddExerciseView: View {
                             .keyboardType(.decimalPad)
                             .font(.system(.title2, design: .rounded, weight: .bold))
                             .monospacedDigit()
-                        Text("kg")
+                        Text(weightUnit.symbol)
                             .foregroundStyle(.secondary)
                     }
                 }
